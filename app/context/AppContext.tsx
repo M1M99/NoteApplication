@@ -11,13 +11,15 @@ export type Note = {
 interface AppContextType {
   notes: Note[];
   setNotes: (notes: Note[]) => void;
+  resetNotes: () => void
 }
 
 export const AppContext = createContext<AppContextType>({
   notes: [],
   setNotes: () => { },
+  resetNotes: () => { }
 });
-const defaultNotes: Note[] = [
+export const defaultNotes: Note[] = [
   { id: "1", title: "Be Smart", content: "Become High IQ Persons", position: { x: 0, y: 0 } },
   { id: "2", title: "Code C#", content: "Become Best Engineer", position: { x: 0, y: 100 } },
   { id: "3", title: "Code JS", content: "Become Best Engineer", position: { x: 0, y: 200 } },
@@ -39,13 +41,20 @@ export default function AppProvider({ children }: { children: ReactNode }) {
     load();
   }, []);
 
-  const setNotes = (newNotes: Note[]) => {
+  const setNotes = async (newNotes: Note[]) => {
     setNotesState(newNotes);
-    AsyncStorage.setItem("notes", JSON.stringify(newNotes));
+    await AsyncStorage.setItem("notes", JSON.stringify(newNotes));
   };
 
+  const resetNotes = async () => {
+    const clonedNotes = JSON.parse(JSON.stringify(defaultNotes));
+    setNotesState(clonedNotes);
+    await AsyncStorage.setItem("notes", JSON.stringify(clonedNotes));
+  };
+
+
   return (
-    <AppContext.Provider value={{ notes, setNotes }}>
+    <AppContext.Provider value={{ notes, setNotes, resetNotes }}>
       {children}
     </AppContext.Provider>
   );

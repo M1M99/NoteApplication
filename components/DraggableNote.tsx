@@ -1,11 +1,14 @@
 import { AppContext, Note } from "@/app/context/AppContext";
-import React, { useContext, useRef } from "react";
+import React, { useContext, useEffect, useRef } from "react";
 import { Animated, PanResponder, StyleSheet, Text, View } from "react-native";
 
 export default function DraggableNote({ note }: { note: Note }) {
     const { notes, setNotes } = useContext(AppContext);
 
     const pan = useRef(new Animated.ValueXY(note.position)).current;
+    useEffect(() => {
+        pan.setValue({ x: note.position.x, y: note.position.y });
+    }, [note.position.x, note.position.y]);
 
     const panResponder = useRef(
         PanResponder.create({
@@ -60,7 +63,7 @@ const styles = StyleSheet.create({
         backgroundColor: "#fff",
         overflow: "hidden",
         elevation: 5,
-        position: "absolute", 
+        position: "absolute",
     },
     titleBar: {
         height: 40,
