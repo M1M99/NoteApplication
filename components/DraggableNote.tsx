@@ -44,11 +44,13 @@ export default function DraggableNote({ note }: { note: Note }) {
             {...panResponder.panHandlers}
             style={[styles.noteBox, pan.getLayout()]}
         >
-            <View style={styles.titleBar}>
-                <Text style={styles.titleText}>{note.title}</Text>
-            </View>
+            <Text style={styles.titleText}>
+                {typeof note.title === "string" ? note.title : JSON.stringify(note.title)}
+            </Text>
             <View style={styles.content}>
-                <Text>{note.content}</Text>
+                <Text>
+                    {typeof note.content === "string" ? note.content : JSON.stringify(note.content)}
+                </Text>
             </View>
         </Animated.View>
     );
